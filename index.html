@@ -10,7 +10,12 @@
   body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); font-size:14px; }
   header { background:#fff; border-bottom:1px solid var(--line); padding:16px 28px; display:flex; align-items:center; flex-wrap:wrap; gap:12px 16px; }
   header .sop-link { margin-inline-start:auto; color:var(--accent); border:1px solid currentColor; border-radius:8px; padding:8px 12px; text-decoration:none; white-space:nowrap; }
-  header .sop-link:hover, header .sop-link:focus-visible { background:var(--accent-bg); }
+  #sop { width:min(640px,calc(100% - 32px)); max-height:calc(100% - 32px); border:1px solid var(--line); border-radius:10px; padding:clamp(16px,4vw,26px); color:var(--ink); }
+  #sop::backdrop { background:#1f232880; }
+  .sop-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .sop-heading h2 { margin:0; }
+  header button.sop-link { background:#fff; }
+  header button.sop-link:hover, header button.sop-link:focus-visible { background:var(--accent-bg); }
   header h1 { font-size:20px; margin:0; font-weight:600; }
   header span { color:var(--muted); }
   main { max-width:1400px; margin:0 auto; padding:20px 28px 60px; }
@@ -57,7 +62,49 @@
 </style>
 </head>
 <body>
-<header><h1>AP Payment Reconciliation</h1><span>JMB Group · ResMan + AP payment sheet + Chase</span> <a class="sop-link" href="/sop/sop-02-ap-payments.docx" download aria-label="Download draft SOP 02 for AP payments (Word)">Download SOP</a></header>
+<header><h1>AP Payment Reconciliation</h1><span>JMB Group · ResMan + AP payment sheet + Chase</span> <button class="sop-link" id="open-sop" type="button" aria-haspopup="dialog" aria-controls="sop">View SOP</button></header>
+<dialog id="sop" aria-labelledby="sop-title">
+  <div class="sop-heading">
+    <h2 id="sop-title">SOP 02: AP payment and update status Cashed or not for previous payments</h2>
+    <button class="secondary" id="close-sop" type="button" autofocus>Close</button>
+  </div>
+  <div class="sop-document">
+    <p>GATP Solutions · Hamilton task list · Draft v1 · 3 Dec 2026</p>
+    <table>
+      <tr><th scope="row">Owner</th><td>Krupali</td></tr>
+      <tr><th scope="row">Frequency / time</th><td>1:30 hr daily + 0:30 hr weekly (pending payment sheet)</td></tr>
+      <tr><th scope="row">Loom / SOP status</th><td>SOP exists per task list</td></tr>
+      <tr><th scope="row">Inputs and systems</th><td>Approved bills; bank; pending payment sheet</td></tr>
+    </table>
+    <h3>Purpose</h3>
+    <p>Describe how to complete: AP payment and update status Cashed or not for previous payments.</p>
+    <h3>Steps</h3>
+    <p>Draft steps outlined from the task name. Confirm each against the Loom walkthrough before use.</p>
+    <ol>
+      <li>Pull the list of bills due for payment.</li>
+      <li>Process payments as approved and record them in the books.</li>
+      <li>In the bank, check which earlier payments have cleared and mark each Cashed or Not cashed.</li>
+      <li>Weekly: update the pending payment sheet and flag items not cashed after the agreed number of days.</li>
+    </ol>
+    <h3>Checks</h3>
+    <ul>
+      <li>Every payment made has a status.</li>
+      <li>No payment is marked Cashed without a matching bank line.</li>
+    </ul>
+    <h3>Output</h3>
+    <p>Updated payment status; pending payment sheet.</p>
+    <h3>Loom link</h3>
+    <p>[Add Loom link here]</p>
+    <h3>Notes</h3>
+    <p>Automation target: 16 Dec 2026.</p>
+  </div>
+  <p><a href="/sop/sop-02-ap-payments.docx" download>Download original Word file</a></p>
+</dialog>
+<script>
+  const sopDialog = document.getElementById('sop');
+  document.getElementById('open-sop').addEventListener('click', () => sopDialog.showModal());
+  document.getElementById('close-sop').addEventListener('click', () => sopDialog.close());
+</script>
 <main>
 
 <div class="card">
